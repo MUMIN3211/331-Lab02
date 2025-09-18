@@ -24,26 +24,31 @@ const { message } = storeToRefs(store)
       <h1>Deploy with vercel</h1>
       <!-- Nav -->
       <nav class="flex justify-center gap-6 text-sm sm:text-base">
+        
         <RouterLink
-          :to="{ name: 'home' }"
-          class="relative font-semibold text-gray-700 hover:text-emerald-500 transition-colors duration-200 after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 hover:after:w-full after:bg-emerald-400 after:transition-all after:duration-300"
+        class="font-bold text-gray-700"
+        exact-active-class="text-green-500"
+  :to="{ name: 'home' }"
         >
-          Event
-        </RouterLink>
+      Event
+      </RouterLink>
 
-        <RouterLink
-          :to="{ name: 'about' }"
-          class="relative font-semibold text-gray-700 hover:text-emerald-500 transition-colors duration-200 after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 hover:after:w-full after:bg-emerald-400 after:transition-all after:duration-300"
+      <RouterLink
+        class="font-bold text-gray-700"
+        exact-active-class="text-green-500"
+        :to="{ name: 'about' }"
         >
-          About
-        </RouterLink>
+      About
+      </RouterLink>
 
-        <RouterLink
-          :to="{ name: 'students' }"
-          class="relative font-semibold text-gray-700 hover:text-emerald-500 transition-colors duration-200 after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 hover:after:w-full after:bg-emerald-400 after:transition-all after:duration-300"
-        >
-          Students
-        </RouterLink>
+      <RouterLink
+      class="font-bold text-gray-700"
+      exact-active-class="text-green-500"
+      :to="{ name: 'add-event' }"
+      >
+      New Event
+      </RouterLink>
+
       </nav>
     </header>
 
