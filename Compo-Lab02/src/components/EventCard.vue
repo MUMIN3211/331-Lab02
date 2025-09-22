@@ -1,23 +1,46 @@
 <script setup lang="ts">
+import { ref } from 'vue'
+// defineProps<{
+//   msg: string
+// }>()
 import { type Event } from '@/types'
-
 defineProps<{
-  event: Event
+    event: Event
 }>()
+
+//  const event = ref({
+// id: 5928101,
+// category: 'animal walfare',
+// titile: 'Cat Adoption Day',
+// description: 'Find your new feline friend at this event.',
+// location: 'Meow Town',
+// date:'January 28, 2022',
+// time: '12:00',
+// petsAllowed: true,
+//  organizer: 'Kat Laydee'
+// })
+
+// Shows pointer cursor on hover (clickable)
+// Adds a 1px border
+// Border color: dark gray
+// Padding: 1rem (16px)
+// Width: 16rem (256px)
+// Margin-bottom: 1.5rem (24px)
+// Not standard Tailwind — likely custom, means scale 1.01 on hover
+// Also custom — adds shadow on hover
+
 </script>
 
 <template>
-  <router-link
-    :to="{ name: 'event-detail-view', params: { id: event.id } }"
-    class="no-underline text-gray-800"
-  >
-    <div
-      class="border border-gray-500 p-5 w-[250px] mb-5 cursor-pointer rounded-md transition-transform duration-200 ease-in-out hover:scale-105 hover:shadow-md bg-white"
-    >
-      <h2 class="text-lg font-semibold mb-1">{{ event.title }}</h2>
-      <span class="text-sm text-gray-600 block">
-        @{{ event.time }} on {{ event.date }}
-      </span>
+<RouterLink class="block no-underline text-green-700" :to="{ name: 'event-detail-view', params: { id: event.id } }">
+    <div class="cursor-pointer border border-gray-600 p-[20px] w-[250px] mb-[18px] hover:scale-101 hover:shadow-sp">
+        <h2 class="text-xl font-bold mb-1">{{ event.title }}</h2>
+        <span>{{ event.category }} @ {{ event.location }}</span>
     </div>
-  </router-link>
+</RouterLink>
 </template>
+
+<style scoped>
+
+</style>
+
