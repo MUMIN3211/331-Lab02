@@ -1,21 +1,27 @@
 <script setup lang="ts">
-type EventData = {
-  category: string;
-  title: string;
-  description: string;
-  location: string;
-  date: string;
-  time: string;
-  petAllowed: boolean;
-  organizer: string;
-};
-import { ref } from 'vue'
+
+import { onMounted, ref } from 'vue'
 import EventService from '@/services/EventService'
 import { useRouter } from 'vue-router'
 import { useMessageStore } from '@/stores/message'
 import BaseInput from '@/components/BaseInput.vue';
+import type { Event, Organizer } from '@/types'
+import OrganizerService from '@/services/OrganizerService';
+import BaseSelect from '@/components/BaseSelect.vue';
 
-const event = ref<EventData>({
+const organizers = ref<Organizer[]>([]);
+onMounted(() => {
+  OrganizerService.getOrganizers()
+    .then((response) => {
+      organizers.value = response.data;
+    })
+    .catch(() => {
+      router.push({ name: 'network-error-view' });
+    });
+});
+
+const event = ref<Event>({
+  id: 0,
   category: '',
   title: '',
   description: '',
@@ -23,10 +29,7 @@ const event = ref<EventData>({
   date: '',
   time: '',
   petAllowed: false,
-  organizer: {
-    id: 0,
-    name: ''
-  }
+  organizer: { id: 0,name: '' },
 })
 
 const router = useRouter()
@@ -34,17 +37,17 @@ const store = useMessageStore()
 
 function saveEvent() {
 
- EventService.saveEvent(event.value)
-
-   .then((response) => {
-     router.push({ name: 'event-detail-view', params: { id: response.data.id } })
-  store.updateMessage('You are successfully add a new event for ' + response.data.title)
-  setTimeout(() => {
-   store.resetMessage()
-  }, 3000)
-   })
-
-
+  // Clone and remove id before sending
+  const payload = { ...event.value };
+  if ('id' in payload) delete payload.id;
+  EventService.saveEvent(payload)
+    .then((response) => {
+      router.push({ name: 'event-detail-view', params: { id: response.data.id } })
+      store.updateMessage('You are successfully add a new event for ' + response.data.title)
+      setTimeout(() => {
+        store.resetMessage()
+      }, 3000)
+    })
 }
 
 </script>
@@ -59,14 +62,15 @@ function saveEvent() {
       <BaseInput v-model="event.description" type="text" label="Description" placeholder="Description" />
       <h3>Where is your event?</h3>
       <BaseInput v-model="event.location" type="text" label="Location" placeholder="Location (e.g. Building, Room, City)" />
+      <h3>Who is your organizer?</h3>
+      <label>Select an Organizer</label>
+      <BaseSelect v-model="event.organizer.id" :options="organizers" label="Organizer" />
       <label>Date</label>
       <input v-model="event.date" type="text" placeholder="Date" class="field" />
       <label>Time</label>
       <input v-model="event.time" type="text" placeholder="Time" class="field" />
       <label>Pet Allowed</label>
       <input v-model="event.petAllowed" type="checkbox" />
-      <label>Organizer</label>
-      <input v-model="event.organizer" type="text" placeholder="Organizer" class="field" />
       <button class="button" type="submit">Submit</button>
     </form>
   </div>

@@ -16,9 +16,7 @@ export default {
     getEvent(id: number) {
         return apiClient.get('/events/' + id);
     },
-    saveEvent(event: Event) {
-
+  saveEvent(event: any) {
     return apiClient.post('/events', event)
-
-    }
+  }
 }
