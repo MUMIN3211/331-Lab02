@@ -8,7 +8,10 @@ defineProps<{
 <template>
   <div class="CategoryInfo">
     <h2>Category :{{ event.category }}</h2>
-    <h2>Organizer :{{ event.organizer }}</h2>
+    <h2>Organizer :{{ event.organizer
+      ? (typeof event.organizer === 'object' ? event.organizer.name : event.organizer)
+      : 'Unknown'
+    }}</h2>
   </div>
 </template>
 
