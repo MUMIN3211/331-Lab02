@@ -4,6 +4,7 @@ import CategoryInfo from '@/components/CategoryInfo.vue'
 import { type Event } from '@/types'
 import { ref, onMounted, computed, watchEffect } from 'vue'
 import EventService from '@/services/EventService'
+import BaseInput from '@/components/BaseInput.vue'
 
 const events = ref<Event[] | null>([])
 const totalEvents = ref(0)
@@ -31,16 +32,30 @@ const pageSizeOption = [2, 3, 4, 6]
 
 onMounted(() => {
   watchEffect(() => {
-    EventService.getEvents(pageSize.value, page.value)
-      .then((response) => {
-        events.value = response.data
-        totalEvents.value = response.headers['x-total-count']
-      })
-      .catch((error) => {
-        console.error('There was an error!', error)
-      })
+    updatedKeyword()
   })
 })
+
+const keyword = ref('')
+import { useRouter } from 'vue-router'
+const router = useRouter()
+function updatedKeyword() {
+  let queryFunction;
+  if (keyword.value === '') {
+    queryFunction = EventService.getEvents(3, page.value)
+  } else {
+    queryFunction = EventService.getEventsByKeyword(keyword.value, 3, page.value)
+  }
+  queryFunction.then((response) => {
+    events.value = response.data
+    console.log('events', events.value)
+    totalEvents.value = response.headers['x-total-count']
+    console.log('totalEvents', totalEvents.value)
+  }).catch(() => {
+    router.push({ name: 'NetworkError' })
+  })
+}
+
 </script>
 
 <template>
@@ -66,7 +81,13 @@ onMounted(() => {
 
   <!-- Heading -->
   <h1 class="text-2xl font-semibold text-center text-gray-800 mb-6">Events For Good</h1>
-
+  <div class = "w-64 justify-center mx-auto mb-6">
+    <BaseInput
+      v-model="keyword"
+      label="Search..."
+      @input="updatedKeyword"
+      class="w-full"/>
+  </div>
   <!-- Events and Pagination -->
   <div class="flex flex-col items-center space-y-6">
     <EventCard v-for="event in events" :key="event.id" :event="event" />
